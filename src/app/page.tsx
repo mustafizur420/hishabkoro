@@ -6,9 +6,8 @@ const buildIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).fo
 export default function Home() {
   return (
     <ToolDirectory
-      title="প্রতিদিনের হিসাব,"
-      highlight="এক ক্লিকে"
-      lead="CGPA, লোনের কিস্তি, বয়স, জমির মাপ, নামাজের সময় আর বিজয়-ইউনিকোড। বাংলায়, ফোনে, সঙ্গে সঙ্গে উত্তর।"
+      title="প্রতিদিনের হিসাব, বাংলায়"
+      lead="CGPA, আয়কর, লোনের কিস্তি, বিদ্যুৎ বিল, জমির মাপ, নামাজের সময় আর বিজয়-ইউনিকোড। সংখ্যা দিন, সঙ্গে সঙ্গে উত্তর।"
       initialIso={buildIso}
     />
   );

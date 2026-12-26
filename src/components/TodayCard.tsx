@@ -17,7 +17,7 @@ function left(ms: number) {
   return h ? `${num(h)} ঘণ্টা ${num(m % 60)} মিনিট` : `${num(m)} মিনিট`;
 }
 
-/** হোম পেজের হিরোতে "আজ" কার্ড: বাংলা তারিখ আর ঢাকার নামাজের সময়, পরের ওয়াক্ত চিহ্নিত */
+/** হোম পেজের "আজ": বাংলা তারিখ আর ঢাকার নামাজের সময়, পরের ওয়াক্ত চিহ্নিত */
 export function TodayCard({ initialIso }: { initialIso: string }) {
   const [iso, setIso] = useState(initialIso);
   const [now, setNow] = useState<number | null>(null); // প্রথম রেন্ডার সার্ভারের সঙ্গে মিলিয়ে রাখতে ঘড়ি পরে বসে
@@ -39,46 +39,43 @@ export function TodayCard({ initialIso }: { initialIso: string }) {
   const next = now == null ? null : SHOWN.find((k) => times[k].getTime() > now) ?? null;
 
   return (
-    <div className="today rise-side" aria-label="আজকের তারিখ ও নামাজের সময়">
+    <div className="today">
       <div className="today-date">
-        <span className="today-kicker">
-          <i aria-hidden="true" />
-          আজ {b.weekday}
-        </span>
+        <p className="today-kicker">আজ {b.weekday}</p>
         <p className="today-bn">
-          {num(b.day)} {b.monthName} <span>{num(b.year)}</span>
+          {num(b.day)} {b.monthName} {num(b.year)}
         </p>
         <p className="today-en">
           {num(d)} {EN_MONTHS_BN[m - 1]} {num(y)} · {b.season}কাল
         </p>
-        <Link href="/bangla-date/" className="today-link">
-          বাংলা তারিখ কনভার্টার <span aria-hidden="true">→</span>
-        </Link>
       </div>
 
       <div className="today-prayer">
-        <div className="today-prayer-head">
+        <p className="today-head">
           <b>ঢাকায় নামাজের সময়</b>
-          {next ? (
-            <span className="today-next">
-              {PRAYER_LABELS[next]} আর {left(times[next].getTime() - now!)}
-            </span>
-          ) : now != null ? (
-            <span className="today-next">আজকের ওয়াক্ত শেষ</span>
-          ) : null}
-        </div>
-        <ul>
-          {SHOWN.map((k) => (
-            <li key={k} className={k === next ? 'is-next' : undefined}>
-              <span>{PRAYER_LABELS[k]}</span>
-              <b>{formatTime(times[k])}</b>
-            </li>
-          ))}
-        </ul>
-        <Link href="/prayer-times/" className="today-link">
-          ৬৪ জেলার সময় দেখুন <span aria-hidden="true">→</span>
-        </Link>
+          <Link href="/prayer-times/">৬৪ জেলা</Link>
+        </p>
+        <table>
+          <caption className="sr-only">আজ ঢাকায় পাঁচ ওয়াক্ত নামাজের সময়</caption>
+          <tbody>
+            {SHOWN.map((k) => (
+              <tr key={k} className={k === next ? 'is-next' : undefined}>
+                <th scope="row">{PRAYER_LABELS[k]}</th>
+                <td className="today-left">{k === next && now != null ? `আর ${left(times[k].getTime() - now)}` : ''}</td>
+                <td className="today-time">{formatTime(times[k])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {now != null && !next ? <p className="today-done">আজকের ওয়াক্ত শেষ</p> : null}
       </div>
+
+      <Link href="/bangla-date/" className="today-link">
+        বাংলা তারিখ কনভার্টার
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </Link>
     </div>
   );
 }

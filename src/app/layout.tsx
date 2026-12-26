@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, locale: 'bn_BD', type: 'website' },
 };
 
-export const viewport: Viewport = { themeColor: '#f6f3ee', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#ffffff', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <Link href="/bijoy-to-unicode/">বিজয়-ইউনিকোড</Link>
                 </li>
                 <li>
-                  <Link href="/#tools" className="btn dark small-btn">
+                  <Link href="/#tools" className="nav-all">
                     সব টুল
                   </Link>
                 </li>

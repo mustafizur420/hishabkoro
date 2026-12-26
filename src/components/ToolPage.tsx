@@ -26,7 +26,6 @@ export function ToolPage({ title, lead, path, calculator, faq, children }: Props
   return (
     <article>
       <header className="page-head">
-        <span className="blob a" aria-hidden="true" />
         <div className="wrap">
           <ol className="crumbs" aria-label="অবস্থান">
             <li>
@@ -59,7 +58,7 @@ export function ToolPage({ title, lead, path, calculator, faq, children }: Props
         <section className="related" aria-labelledby="related-title">
           <div className="wrap">
             <h2 id="related-title">আরও হিসাব</h2>
-            <ul className="tool-grid">
+            <ul className="tool-list related-list">
               {related.map((t) => (
                 <li key={t.href}>
                   <ToolCard tool={t} />
